@@ -3,74 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevNews - Lista de Notícias</title>
-    <link rel="stylessheet"
-    href="style.css">
+    <title>Lista de Notícias - DevNews</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <header>
         <h1>💻 DevNews</h1>
         <p>Notícias sobre Desenvolvimento Web</p>
 
-        <nav>
-            <ul>
-                <li><a href="index2.html">novo layout</a></li>
-                <li><a href="index.html">Início</a></li>
-                <li><a href="lista.html">Lista de Notícias</a></li>
-                <li><a href="cadastro.html">Cadastrar Notícia</a></li>
-                <li><a href="https://developer.mozilla.org/pt-BR/"
-                       target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
-            </ul>
+        <input type="checkbox" id="menu">
+
+        <label for="menu" class="abrir-menu">☰</label>
+        <label for="menu" class="fechar-menu">✖</label>
+
+        <nav class="navegacao">
+            <a href="index.html">Início</a>
+            <a href="lista.html">Lista de Notícias</a>
+            <a href="cadastro.html">Cadastrar Notícias</a>
+            <a href="index2.html">Layout Novo</a>
+            <a href="https://developer.mozilla.org/pt-BR/"
+               target="_blank">MDN Web Docs</a>
         </nav>
     </header>
 
     <main>
         <h2>Lista de Notícias</h2>
 
-        <table border="1">
-            <tr>
-                <th>Categoria</th>
-                <th>Título</th>
-                <th>Ações</th>
-            </tr>
+        <div class="tabela-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Categoria</th>
+                        <th>Título</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
 
-            <tr>
-                <td>Front-end</td>
-                <td>HTML: a base das páginas web</td>
-                <td>
-                    <a href="cadastro.html">Editar</a> |
-                    <button type="button" onclick="alert('Notícia de exemplo: exclusão demonstrativa.')">Apagar</button>
-                </td>
-            </tr>
+                <tbody>
+                    <tr>
+                        <td>Front-end</td>
+                        <td>HTML: a base das páginas web</td>
+                        <td>
+                            <a href="#">Editar</a>
+                            <button type="button">Apagar</button>
+                        </td>
+                    </tr>
 
-            <tr>
-                <td>Front-end</td>
-                <td>CSS: estilos para os sites</td>
-                <td>
-                    <a href="cadastro.html">Editar</a> |
-                    <button type="button" onclick="alert('Notícia de exemplo: exclusão demonstrativa.')">Apagar</button>
-                </td>
-            </tr>
+                    <tr>
+                        <td>Front-end</td>
+                        <td>CSS: estilos para os sites</td>
+                        <td>
+                            <a href="#">Editar</a>
+                            <button type="button">Apagar</button>
+                        </td>
+                    </tr>
 
-            <tr>
-                <td>Back-end</td>
-                <td>Python no desenvolvimento web</td>
-                <td>
-                    <a href="cadastro.html">Editar</a> |
-                    <button type="button" onclick="alert('Notícia de exemplo: exclusão demonstrativa.')">Apagar</button>
-                </td>
-            </tr>
+                    <tr>
+                        <td>Back-end</td>
+                        <td>Python no desenvolvimento web</td>
+                        <td>
+                            <a href="#">Editar</a>
+                            <button type="button">Apagar</button>
+                        </td>
+                    </tr>
 
-            <tr>
-                <td>Back-end</td>
-                <td>Bancos de dados nas aplicações</td>
-                <td>
-                    <a href="cadastro.html">Editar</a> |
-                    <button type="button" onclick="alert('Notícia de exemplo: exclusão demonstrativa.')">Apagar</button>
-                </td>
-            </tr>
-        </table>
+                    <tr>
+                        <td>Back-end</td>
+                        <td>Bancos de dados nas aplicações</td>
+                        <td>
+                            <a href="#">Editar</a>
+                            <button type="button">Apagar</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </main>
 
     <footer>
