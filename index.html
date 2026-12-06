@@ -3,36 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>DevNews</title>
-    <link rel="stylesheet"
-    href="https://unpkg.com/open-props">
+
+    <!-- Open Props -->
+    <link rel="stylesheet" href="https://unpkg.com/open-props">
+
+    <!-- Estilo do site -->
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
 <header>
-    <h1>DevNews</h1>
+    <h1>💻 DevNews</h1>
     <p>Notícias sobre Desenvolvimento Web</p>
 
     <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="menu-abrir">☰</label>
+    <label for="menu-toggle" class="menu-fechar">✖</label>
 
     <nav>
-        <label for="menu-toggle" class="menu-abrir">☰</label>
-        <label for="menu-toggle" class="menu-fechar">✖</label>
-
         <ul class="menu-links">
             <li><a href="index.html">Início</a></li>
             <li><a href="lista.html">Lista de Notícias</a></li>
             <li><a href="cadastro.html">Cadastrar Notícias</a></li>
             <li><a href="index2.html">Layout Novo</a></li>
-            <li><a href="https://developer.mozilla.org/">MDN Web Docs</a></li>
+            <li><a href="https://developer.mozilla.org/" target="_blank">MDN Web Docs</a></li>
         </ul>
     </nav>
 </header>
 
 <main>
 
-    <section>
+    <section class="destaque">
         <h2>Bem-vindo ao DevNews!</h2>
         <p>Notícias e novidades sobre desenvolvimento web,
         tecnologia e programação.</p>
@@ -55,8 +59,8 @@
                 <h3>Back-end</h3>
                 <p>O desenvolvimento Back-end trabalha com
                 a parte interna dos sistemas.</p>
-                <p>Python, bancos de dados e servidores
-                são tecnologias utilizadas nessa área.</p>
+                <p>Python, bancos de dados e servidores são
+                tecnologias utilizadas nessa área.</p>
             </article>
 
         </div>
