@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiência com Open Props</title>
+
+<link rel="stylesheet" href="https://unpkg.com/open-props">
+
+<style>
+body {
+  font-family: var(--font-sans);
+  background: var(--gradient-15);
+  padding: var(--size-5);
+}
+
+h1 {
+  color: var(--blue-9);
+  font-size: var(--font-size-5);
+}
+
+.card {
+  background: white;
+  padding: var(--size-5);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-4);
+  margin-top: var(--size-4);
+}
+
+button {
+  background: var(--blue-7);
+  color: white;
+  padding: var(--size-2) var(--size-4);
+  border: none;
+  border-radius: var(--radius-round);
+}
+</style>
+</head>
+
+<body>
+
+<h1>Conhecendo o Open Props</h1>
+
+<div class="card">
+  <h2>Cores e gradientes</h2>
+  <p>O Open Props oferece cores e fundos prontos.</p>
+
+  <h2>Estilo de carta</h2>
+  <p>Permite criar cartões com sombras e bordas.</p>
+
+  <h2>Tipografia</h2>
+  <p>Oferece tamanhos e estilos para os textos.</p>
+
+  <h2>Tamanhos e espaçamentos</h2>
+  <p>Facilita o ajuste dos espaços da página.</p>
+
+  <h2>Bordas, blobs e máscaras</h2>
+  <p>Permite criar efeitos e formas decorativas.</p>
+
+  <button>Conhecer</button>
+</div>
+
+</body>
+</html>
