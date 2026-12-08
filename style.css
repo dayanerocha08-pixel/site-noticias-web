@@ -1,250 +1,396 @@
+/* ==================================
+   DEVNEWS - OPEN PROPS
+   IFCE - Sistemas para Internet
+================================== */
+
 @import url("https://unpkg.com/open-props");
 
+/* CORES, FONTES E CONFIGURAÇÕES */
 :root {
-  --azul: #1e3a5f;
-  --azul-claro: #2878b5;
-  --fundo: #f1f5f9;
-  --texto: #333;
+    --cor-principal: #173b67;
+    --cor-secundaria: #2878b5;
+    --cor-fundo: #f2f5f8;
+    --cor-texto: #333333;
+    --cor-branco: #ffffff;
+    --cor-borda: #cccccc;
+
+    --fonte-principal: var(--font-sans);
+    --tamanho-texto: 16px;
+    --tamanho-titulo: 30px;
 }
 
+/* CONFIGURAÇÃO GERAL */
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+html, body {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: hidden;
 }
 
 body {
-  margin: 0;
-  padding: 0;
-  background: var(--fundo);
-  color: var(--texto);
-  font-family: var(--font-sans);
-  font-size: var(--font-size-3);
-  line-height: 1.6;
+    font-family: var(--fonte-principal);
+    font-size: var(--tamanho-texto);
+    color: var(--cor-texto);
+    background: var(--gradient-15);
+    line-height: 1.6;
 }
 
 /* CABEÇALHO */
 header {
-  background: linear-gradient(135deg, #173b67, #2878b5);
-  color: white;
-  text-align: center;
-  padding: var(--size-6);
-  box-shadow: var(--shadow-3);
+    background: linear-gradient(135deg, #173b67, #2878b5);
+    color: var(--cor-branco);
+    padding: var(--size-6);
+    text-align: center;
+    box-shadow: var(--shadow-3);
 }
 
 header h1 {
-  font-size: var(--font-size-8);
-  margin: 0;
+    margin: 0;
+    font-size: var(--tamanho-titulo);
 }
 
 header p {
-  font-size: var(--font-size-4);
+    margin: var(--size-2);
 }
 
 /* MENU */
 nav {
-  margin-top: var(--size-3);
+    background: #173b67 !important;
+    padding: var(--size-3);
+    position: relative;
+    width: 100%;
 }
 
 nav ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: var(--size-4);
-  flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
 }
 
 nav li {
-  list-style: none;
+    margin: 0;
 }
 
-nav a {
-  color: white !important;
-  text-decoration: none !important;
-  font-weight: bold;
-  padding: var(--size-2) var(--size-3);
-  border-radius: var(--radius-2);
-  transition: background 0.3s;
+nav a,
+.navegacao a {
+    display: block;
+    color: white !important;
+    background: #2878b5;
+    text-decoration: none !important;
+    font-weight: bold;
+    padding: 12px 16px;
+    border-radius: var(--radius-2);
+    transition: background 0.3s;
 }
 
-nav a:hover {
-  background: #2878b5;
+nav a:hover,
+.navegacao a:hover {
+    background: #102b49;
 }
 
-/* BOTÕES DO MENU */
+/* MENU DA PÁGINA INICIAL */
+#menu-toggle {
+    display: none;
+}
+
 .menu-abrir,
 .menu-fechar {
-  color: white;
-  cursor: pointer;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 10px;
 }
 
-/* CONTEÚDO PRINCIPAL */
+.menu-abrir {
+    display: block;
+}
+
+.menu-fechar {
+    display: none;
+}
+
+.menu-links {
+    display: none;
+}
+
+#menu-toggle:checked ~ .menu-links {
+    display: flex;
+    flex-direction: column;
+}
+
+#menu-toggle:checked ~ .menu-fechar {
+    display: block;
+}
+
+#menu-toggle:checked ~ .menu-abrir {
+    display: none;
+}
+
+/* MENU DAS OUTRAS PÁGINAS */
+#menu {
+    display: none;
+}
+
+.abrir-menu,
+.fechar-menu {
+    display: block;
+    font-size: 26px;
+    color: white;
+    cursor: pointer;
+}
+
+.fechar-menu {
+    display: none;
+}
+
+.navegacao {
+    display: none;
+}
+
+#menu:checked ~ .navegacao {
+    display: flex;
+    flex-direction: column;
+}
+
+#menu:checked ~ .fechar-menu {
+    display: block;
+}
+
+#menu:checked ~ .abrir-menu {
+    display: none;
+}
+
+/* CONTEÚDO */
 main {
-  max-width: 1200px;
-  margin: auto;
-  padding: var(--size-5);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--size-5);
+    padding: var(--size-5);
+    max-width: 1100px;
+    margin: auto;
 }
 
-/* SEÇÕES */
 section {
-  min-width: 0;
-  padding: var(--size-4);
+    background: white;
+    padding: var(--size-5);
+    margin-bottom: var(--size-5);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--radius-3);
+    box-shadow: var(--shadow-2);
 }
 
-section h2 {
-  font-size: var(--font-size-6);
-  text-align: center;
-  color: var(--azul);
+h2 {
+    color: var(--cor-principal);
+    font-size: var(--font-size-4);
+}
+
+h3 {
+    color: var(--cor-secundaria);
 }
 
 /* CARTÕES DE NOTÍCIAS */
+.objetos-tema {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--size-4);
+}
+
 article {
-  background: white;
-  padding: var(--size-4);
-  margin-bottom: var(--size-4);
-  border-radius: var(--radius-3);
-  border: 1px solid var(--gray-3);
-  box-shadow: var(--shadow-3);
-  transition: transform 0.3s, box-shadow 0.3s;
+    background: white;
+    padding: var(--size-4);
+    border-radius: var(--radius-3);
+    box-shadow: var(--shadow-3);
+    border: 1px solid var(--gray-3);
+    transition: transform 0.3s;
 }
 
 article:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-5);
+    transform: translateY(-4px);
 }
 
-article h3 {
-  color: var(--azul);
-  font-size: var(--font-size-4);
-}
-
-/* IMAGENS */
+/* IMAGENS E MÁSCARAS */
 img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-  margin: auto;
-  border-radius: var(--radius-3);
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-3);
 }
 
-/* BORDAS E FORMAS */
+article img {
+    clip-path: inset(0 round var(--radius-3));
+}
+
+/* EFEITOS DECORATIVOS */
+.destaque {
+    background: var(--gradient-15);
+    padding: var(--size-5);
+    border-radius: var(--radius-blob-2);
+}
+
 .blob {
-  border-radius: var(--radius-blob-3);
-  overflow: hidden;
+    border-radius: var(--radius-blob-3);
+    overflow: hidden;
 }
 
 /* TABELAS */
+.tabela-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
 table {
-  width: 100%;
-  border-collapse: collapse;
-  background: white;
-  border-radius: var(--radius-2);
-  overflow: hidden;
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: var(--radius-2);
 }
 
 th, td {
-  padding: var(--size-3);
-  border: 1px solid var(--gray-3);
-  text-align: left;
+    padding: var(--size-3);
+    border: 1px solid var(--cor-borda);
+    text-align: left;
+    overflow-wrap: anywhere;
 }
 
 th {
-  background: var(--azul);
-  color: white;
+    background: var(--cor-principal);
+    color: white;
 }
 
 /* FORMULÁRIOS */
 input,
-textarea,
-select {
-  width: 100%;
-  padding: var(--size-3);
-  margin: var(--size-2) 0;
-  border: 1px solid var(--gray-4);
-  border-radius: var(--radius-2);
-  font: inherit;
+select,
+textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: var(--size-3);
+    margin: 5px 0 15px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--radius-2);
+    font-family: var(--font-sans);
 }
 
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--blue-6);
+}
+
+/* BOTÕES */
 button {
-  background: linear-gradient(135deg, #173b67, #2878b5);
-  color: white;
-  padding: var(--size-3) var(--size-4);
-  border: none;
-  border-radius: var(--radius-2);
-  cursor: pointer;
-  font-weight: bold;
+    background: var(--gradient-14);
+    color: white;
+    padding: var(--size-3) var(--size-4);
+    border: none;
+    border-radius: var(--radius-round);
+    cursor: pointer;
+    box-shadow: var(--shadow-2);
+    font-weight: bold;
+}
+
+button:hover {
+    transform: scale(1.03);
 }
 
 /* RODAPÉ */
 footer {
-  background: linear-gradient(135deg, #173b67, #2878b5);
-  color: white;
-  text-align: center;
-  padding: var(--size-4);
-  margin-top: var(--size-5);
-}
-
-/* CELULAR */
-@media (max-width: 767px) {
-  header {
+    background: var(--gradient-14);
+    color: white;
+    text-align: center;
     padding: var(--size-4);
-  }
-
-  header h1 {
-    font-size: var(--font-size-7);
-  }
-
-  header p {
-    font-size: var(--font-size-3);
-  }
-
-  main {
-    grid-template-columns: 1fr;
-    padding: var(--size-3);
-    gap: var(--size-3);
-  }
-
-  section {
-    padding: var(--size-2);
-  }
-
-  nav ul {
-    flex-direction: column;
-    gap: var(--size-2);
-  }
-
-  article {
-    width: 100%;
-  }
-
-  table {
-    font-size: var(--font-size-0);
-  }
+    margin-top: var(--size-5);
 }
 
-/* COMPUTADOR */
+/* TELAS MAIORES */
 @media (min-width: 768px) {
-  main {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+    .objetos-tema {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .menu-abrir,
+    .menu-fechar,
+    .abrir-menu,
+    .fechar-menu {
+        display: none !important;
+    }
+
+    .menu-links {
+        display: flex !important;
+        flex-direction: row;
+        justify-content: center;
+        gap: var(--size-4);
+    }
+
+    .navegacao {
+        display: flex !important;
+        flex-direction: row;
+        justify-content: center;
+        gap: var(--size-4);
+    }
+
+    nav li {
+        margin: 0;
+    }
+
+    main {
+        padding: var(--size-7);
+    }
+}
+
+/* TELAS PEQUENAS */
+@media (max-width: 767px) {
+    nav ul {
+        gap: 8px;
+    }
+
+    nav a,
+    .navegacao a {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+
+    header h1 {
+        font-size: var(--font-size-4);
+    }
+
+    main {
+        padding: var(--size-2);
+    }
+
+    section {
+        padding: var(--size-3);
+    }
+
+    .objetos-tema {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    button {
+        max-width: 100%;
+    }
 }
 
 /* IMPRESSÃO */
 @media print {
-  nav {
-    display: none;
-  }
+    nav,
+    .menu-abrir,
+    .menu-fechar,
+    .abrir-menu,
+    .fechar-menu {
+        display: none !important;
+    }
 
-  body {
-    background: white;
-    color: black;
-  }
+    body {
+        background: white;
+        color: black;
+    }
 }
