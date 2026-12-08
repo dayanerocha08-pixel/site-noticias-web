@@ -429,3 +429,34 @@ body nav a:hover {
         text-align: center !important;
     }
 }
+.menu-principal {
+    background: #173b67 !important;
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px;
+}
+
+.menu-principal a {
+    color: white !important;
+    background: #2878b5 !important;
+    padding: 12px 16px;
+    text-decoration: none !important;
+    font-weight: bold;
+    border-radius: 10px;
+}
+
+.menu-principal a:hover {
+    background: #102b49 !important;
+}
+
+@media (max-width: 600px) {
+    .menu-principal {
+        flex-direction: column;
+    }
+
+    .menu-principal a {
+        text-align: center;
+    }
+}
