@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevNews - Cadastro de Notícias</title>
+    <title>Cadastrar Notícias - DevNews</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -14,75 +14,89 @@
     <p>Notícias sobre Desenvolvimento Web</p>
 
     <nav>
-        <ul>
-            <li><a href="index.html">Início</a></li>
-            <li><a href="lista.html">Lista de Notícias</a></li>
-            <li><a href="cadastro.html">Cadastrar Notícias</a></li>
-            <li><a href="index2.html">Layout Novo</a></li>
-            <li>
-                <a href="https://developer.mozilla.org/pt-BR/"
-                   target="_blank" rel="noopener noreferrer">
-                    MDN Web Docs
-                </a>
-            </li>
-        </ul>
+        <a href="index.html">Início</a>
+        <a href="lista.html">Lista de Notícias</a>
+        <a href="cadastro.html">Cadastrar Notícias</a>
+        <a href="index2.html">Layout Novo</a>
+        <a href="https://developer.mozilla.org/pt-BR/" target="_blank">MDN Web Docs</a>
     </nav>
 </header>
 
 <main>
-    <h2>Cadastrar Notícias</h2>
+    <section>
+        <h2>Cadastrar Notícias</h2>
 
-    <form action="lista.html" method="get">
+        <form id="formulario">
 
-        <div>
             <label for="categoria">Categoria:</label>
-            <select id="categoria" name="categoria" required>
-                <option value="">Selecione uma categoria</option>
+            <select id="categoria" required>
+                <option value="">Selecione</option>
                 <option value="Front-end">Front-end</option>
                 <option value="Back-end">Back-end</option>
             </select>
-        </div>
 
-        <br>
+            <br><br>
 
-        <div>
             <label for="titulo">Título:</label>
-            <input type="text" id="titulo" name="titulo"
-                   placeholder="Digite o título" required>
-        </div>
+            <input type="text" id="titulo" required>
 
-        <br>
+            <br><br>
 
-        <div>
             <label for="data">Data:</label>
-            <input type="date" id="data" name="data" required>
-        </div>
+            <input type="date" id="data" required>
 
-        <br>
+            <br><br>
 
-        <div>
             <label for="texto">Texto da notícia:</label>
-            <textarea id="texto" name="texto" rows="6"
-                      placeholder="Digite a notícia" required></textarea>
-        </div>
+            <textarea id="texto" rows="6" required></textarea>
 
-        <br>
+            <br><br>
 
-        <div>
             <label for="foto">Foto:</label>
-            <input type="file" id="foto" name="foto" accept="image/*">
-        </div>
+            <input type="file" id="foto" accept="image/*">
 
-        <br>
+            <br><br>
 
-        <button type="submit">Cadastrar notícia</button>
+            <button type="submit">Cadastrar notícia</button>
+            <button type="reset">Limpar</button>
 
-    </form>
+        </form>
+
+        <p id="mensagem"></p>
+
+        <p>
+            <a href="lista.html">Ver lista de notícias</a>
+        </p>
+    </section>
 </main>
 
 <footer>
     <p>Desenvolvido por Dayane Rocha.</p>
 </footer>
+
+<script>
+document.getElementById("formulario").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const noticia = {
+        categoria: document.getElementById("categoria").value,
+        titulo: document.getElementById("titulo").value,
+        data: document.getElementById("data").value,
+        texto: document.getElementById("texto").value
+    };
+
+    let noticias = JSON.parse(localStorage.getItem("noticias")) || [];
+
+    noticias.push(noticia);
+
+    localStorage.setItem("noticias", JSON.stringify(noticias));
+
+    document.getElementById("mensagem").textContent =
+        "Notícia cadastrada com sucesso!";
+
+    document.getElementById("formulario").reset();
+});
+</script>
 
 </body>
 </html>
