@@ -354,3 +354,32 @@ footer p {
     }
 }
 
+/* CORREÇÃO DO MENU NO CELULAR */
+@media (max-width: 600px) {
+
+    header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    nav {
+        position: static !important;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    nav a {
+        display: block;
+        padding: 10px;
+        margin: 3px 0;
+        white-space: normal;
+    }
+
+}
